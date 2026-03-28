@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Certificate</title>
+
+<style>
+/* ================= A4 PDF SETUP ================= */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+/* ================= ROOT ================= */
+:root {
+  --certificate-bg: url('{{backgroundImageDataUri}}');
+
+  --brand-primary: #812c8a;
+  --brand-dark: #812c8a;
+  --brand-text: #812c8a;
+}
+
+/* ================= RESET ================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #e9edf6;
+  font-family: 'Times New Roman', Georgia, serif;
+}
+
+/* ================= PAGE ================= */
+.page {
+  width: 210mm;
+  height: 297mm;
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+
+  /* FULL PAGE BACKGROUND IMAGE */
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.88),
+      rgba(255, 255, 255, 0.88)
+    ),
+    var(--certificate-bg);
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border: 14px solid #e6ebf7;
+  box-shadow: 0 22px 65px rgba(20, 40, 90, 0.18);
+}
+
+/* ================= TOP DECOR BAND ================= */
+.hero {
+  height: 22%;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(129, 44, 138, 0.22),
+    rgba(60, 22, 81, 0.15)
+  );
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -70px;
+  height: 160px;
+  background: #ffffff;
+  border-radius: 0 0 60% 60% / 0 0 100% 100%;
+}
+
+/* ================= HEADER ================= */
+.header {
+  position: absolute;
+  top: 34px;
+  left: 42px;
+  right: 42px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+  color: #ffffff;
+}
+
+.brand {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  padding: 6px;
+  background: rgba(255,255,255,0.25);
+  border: 1px solid rgba(255,255,255,0.45);
+}
+
+.org {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 14px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.tagline {
+  font-size: 12px;
+  opacity: 0.9;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.header-right {
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  text-align: right;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* ================= WATERMARK ================= */
+.watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 96px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  color: rgba(15,47,105,0.035);
+  pointer-events: none;
+}
+
+/* ================= CONTENT ================= */
+.content {
+  padding: 0 46px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.sub {
+  margin-top: 36px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+}
+
+.title {
+  margin: 14px 0 10px;
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--brand-text);
+}
+
+.text {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 16px;
+  color: var(--brand-primary);
+}
+
+.name {
+  margin: 26px auto 12px;
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--brand-dark);
+  display: inline-block;
+  padding-bottom: 8px;
+  border-bottom: 2px solid rgba(129,44,138,0.4);
+  min-width: 420px;
+  max-width: 90%;
+}
+
+.course {
+  margin-top: 16px;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+.meta {
+  margin-top: 22px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 14px;
+  color: var(--brand-primary);
+}
+
+/* ================= FOOTER ================= */
+.footer {
+  position: absolute;
+  bottom: 42px;
+  left: 46px;
+  right: 46px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.sign-block {
+  width: 42%;
+  text-align: center;
+}
+
+.line {
+  margin-top: 36px;
+  border-top: 1px solid rgba(16,44,94,0.35);
+  padding-top: 8px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #37557f;
+}
+
+.qr {
+  width: 110px;
+  height: 110px;
+  border: 1px dashed rgba(16,44,94,0.35);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  background: #f5f8ff;
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <div class="hero"></div>
+
+  <div class="header">
+    <div class="brand">
+      {{#if logoDataUri}}
+        <img class="logo" src="{{logoDataUri}}" />
+      {{/if}}
+      <div>
+        <div class="org">{{company.name}}</div>
+        <div class="tagline">Excellence in Professional Learning</div>
+      </div>
+    </div>
+    <div class="header-right">
+      Official Certificate<br />
+      Skill Validation Document
+    </div>
+  </div>
+
+  <div class="watermark">CERTIFIED</div>
+
+  <div class="content">
+    <div class="sub">Certificate Awarded To</div>
+    <div class="title">Certificate of Completion</div>
+
+    <p class="text">This is to formally certify that</p>
+    <div class="name">{{student.name}}</div>
+    <p class="text">has successfully completed the professional course</p>
+    <div class="course">{{course.title}}</div>
+
+    <div class="meta">
+      Completed on {{completionDate}} • Certificate ID: {{certificateId}}
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="sign-block">
+      <div class="line">Authorized Signature</div>
+    </div>
+    <div class="sign-block">
+      <div class="qr">QR CODE</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

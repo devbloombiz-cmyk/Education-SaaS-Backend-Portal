@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tax Invoice</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      color: #000;
+      margin: 0;
+      padding: 20px;
+      background: #fff;
+    }
+
+    .invoice-box {
+      max-width: 820px;
+      margin: auto;
+      border: 1px solid #000;
+      padding: 20px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid #000;
+      padding-bottom: 10px;
+    }
+
+    .company-details {
+      width: 65%;
+    }
+
+    .company-details h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .company-details p {
+      margin: 2px 0;
+      font-size: 11px;
+    }
+
+    .invoice-title {
+      text-align: right;
+    }
+
+    .invoice-title h1 {
+      margin: 0;
+      font-size: 22px;
+      text-transform: uppercase;
+    }
+
+    .invoice-title p {
+      margin: 2px 0;
+      font-size: 11px;
+    }
+
+    .section {
+      margin-top: 15px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .box {
+      width: 48%;
+      border: 1px solid #000;
+      padding: 8px;
+    }
+
+    .box h4 {
+      margin: 0 0 5px 0;
+      font-size: 12px;
+      border-bottom: 1px solid #000;
+      padding-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    table th,
+    table td {
+      border: 1px solid #000;
+      padding: 6px;
+      font-size: 11px;
+    }
+
+    table th {
+      background: #f2f2f2;
+      text-align: center;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .totals {
+      width: 40%;
+      margin-left: auto;
+      margin-top: 10px;
+    }
+
+    .totals td {
+      font-weight: bold;
+    }
+
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 10px;
+    }
+
+    .logo {
+      max-height: 60px;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="invoice-box">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="company-details">
+      <!-- LOGO -->
+      {{!-- <img src="{{company.logo}}" class="logo" alt="Company Logo" /> --}}
+
+      <h2>Sabka Skill Academy</h2>
+      <p>4th Floor, Hilite Business Park</p>
+      <p>GA College PO, Kozhikode, Kerala - 673016</p>
+      <p>Email: mail@sabkaskillacademy.com</p>
+      <p>Phone: +91 95673 53086</p>
+      <p><strong>GSTIN:</strong> {{company.gstin}}</p>
+    </div>
+
+    <div class="invoice-title">
+      <h1>Tax Invoice</h1>
+      <p><strong>Invoice No:</strong> {{invoice.number}}</p>
+      <p><strong>Date:</strong> {{invoice.issueDate}}</p>
+      <p><strong>Order ID:</strong> {{invoice.orderId}}</p>
+    </div>
+  </div>
+
+  <!-- BILL TO -->
+  <div class="section">
+    <div class="box">
+      <h4>Billed To</h4>
+      <p><strong>{{customer.name}}</strong></p>
+      <p>{{customer.email}}</p>
+      <p>{{customer.mobile}}</p>
+    </div>
+
+    <div class="box">
+      <h4>Payment Details</h4>
+      <p>Method: {{payment.method}}</p>
+      <p>Transaction ID: {{payment.transactionId}}</p>
+      <p>Status: {{invoice.status}}</p>
+    </div>
+  </div>
+
+  <!-- ITEMS TABLE -->
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Description</th>
+        <th>HSN/SAC</th>
+        <th>Qty</th>
+        <th>Rate</th>
+        <th>Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td align="center">1</td>
+        <td>{{course.title}}</td>
+        <td align="center">{{course.hsn}}</td>
+        <td align="center">1</td>
+        <td class="text-right">{{amounts.subtotal}}</td>
+        <td class="text-right">{{amounts.subtotal}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- TOTALS -->
+  <table class="totals">
+    <tr>
+      <td>Subtotal</td>
+      <td class="text-right">{{amounts.subtotal}}</td>
+    </tr>
+    <tr>
+      <td>GST ({{amounts.gstRate}}%)</td>
+      <td class="text-right">{{amounts.gstAmount}}</td>
+    </tr>
+    <tr>
+      <td>Total</td>
+      <td class="text-right">{{amounts.total}}</td>
+    </tr>
+  </table>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    This is a computer generated invoice and does not require a signature.
+  </div>
+
+</div>
+
+</body>
+</html>

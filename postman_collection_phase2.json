@@ -1,0 +1,307 @@
+{
+  "info": {
+    "name": "Training Platform Backend API - Phase 2",
+    "description": "Production-ready backend API with Course, Video, Enrollment, and Progress management",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth Module",
+      "item": [
+        {
+          "name": "Request OTP - Email",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\": \"John Doe\",\"email\": \"john@example.com\"}"},
+            "url": {"raw": "{{base_url}}/api/auth/request-otp", "host": ["{{base_url}}"], "path": ["api", "auth", "request-otp"]}
+          }
+        },
+        {
+          "name": "Verify OTP",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"email\": \"john@example.com\",\"otp\": \"123456\"}"},
+            "url": {"raw": "{{base_url}}/api/auth/verify-otp", "host": ["{{base_url}}"], "path": ["api", "auth", "verify-otp"]}
+          }
+        },
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": {"raw": "{{base_url}}/api/auth/profile", "host": ["{{base_url}}"], "path": ["api", "auth", "profile"]}
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": {"raw": "{{base_url}}/api/auth/logout", "host": ["{{base_url}}"], "path": ["api", "auth", "logout"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Courses - Public",
+      "item": [
+        {
+          "name": "Get All Courses (Published)",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/courses?page=1&limit=10&category=programming&level=beginner&sortBy=createdAt&order=desc", "host": ["{{base_url}}"], "path": ["api", "courses"], "query": [{"key": "page", "value": "1"}, {"key": "limit", "value": "10"}, {"key": "category", "value": "programming"}, {"key": "level", "value": "beginner"}, {"key": "sortBy", "value": "createdAt"}, {"key": "order", "value": "desc"}]}
+          }
+        },
+        {
+          "name": "Get Course by ID",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/courses/{{course_id}}", "host": ["{{base_url}}"], "path": ["api", "courses", "{{course_id}}"]}
+          }
+        },
+        {
+          "name": "Get Course by Slug",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/courses/slug/advanced-javascript-patterns", "host": ["{{base_url}}"], "path": ["api", "courses", "slug", "advanced-javascript-patterns"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Courses - Admin",
+      "item": [
+        {
+          "name": "Create Course",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"title\": \"Advanced JavaScript Patterns\",\"description\": \"Master design patterns in JavaScript with real-world examples and best practices\",\"category\": \"programming\",\"price\": 2999,\"level\": \"advanced\",\"tags\": [\"javascript\", \"patterns\", \"design\"],\"requirements\": [\"Basic JavaScript knowledge\"],\"learningOutcomes\": [\"Master design patterns\", \"Write scalable code\"],\"completionThreshold\": 95}"},
+            "url": {"raw": "{{base_url}}/api/courses", "host": ["{{base_url}}"], "path": ["api", "courses"]}
+          }
+        },
+        {
+          "name": "Get Admin's Courses",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": {"raw": "{{base_url}}/api/courses/admin/my-courses?page=1&limit=10", "host": ["{{base_url}}"], "path": ["api", "courses", "admin", "my-courses"], "query": [{"key": "page", "value": "1"}, {"key": "limit", "value": "10"}]}
+          }
+        },
+        {
+          "name": "Update Course",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"title\": \"Updated Course Title\",\"isPublished\": true}"},
+            "url": {"raw": "{{base_url}}/api/courses/{{course_id}}", "host": ["{{base_url}}"], "path": ["api", "courses", "{{course_id}}"]}
+          }
+        },
+        {
+          "name": "Delete Course",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": {"raw": "{{base_url}}/api/courses/{{course_id}}", "host": ["{{base_url}}"], "path": ["api", "courses", "{{course_id}}"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Videos - Public",
+      "item": [
+        {
+          "name": "Get Demo Videos (No Enrollment Required)",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/videos/demo/course/{{course_id}}", "host": ["{{base_url}}"], "path": ["api", "videos", "demo", "course", "{{course_id}}"]}
+          }
+        },
+        {
+          "name": "Get Videos for Course",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/videos/course/{{course_id}}?page=1&limit=20&sortBy=sequenceNumber", "host": ["{{base_url}}"], "path": ["api", "videos", "course", "{{course_id}}"], "query": [{"key": "page", "value": "1"}, {"key": "limit", "value": "20"}, {"key": "sortBy", "value": "sequenceNumber"}]}
+          }
+        },
+        {
+          "name": "Get Video by ID",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/videos/{{video_id}}", "host": ["{{base_url}}"], "path": ["api", "videos", "{{video_id}}"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Videos - Admin",
+      "item": [
+        {
+          "name": "Create Video",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"title\": \"Understanding Closures\",\"courseId\": \"{{course_id}}\",\"youtubeVideoId\": \"dQw4w9WgXcQ\",\"duration\": 1256,\"sequenceNumber\": 1,\"isDemo\": true,\"description\": \"Deep dive into JavaScript closures and scope\"}"},
+            "url": {"raw": "{{base_url}}/api/videos", "host": ["{{base_url}}"], "path": ["api", "videos"]}
+          }
+        },
+        {
+          "name": "Update Video",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"title\": \"Updated Video Title\",\"isPublished\": true}"},
+            "url": {"raw": "{{base_url}}/api/videos/{{video_id}}", "host": ["{{base_url}}"], "path": ["api", "videos", "{{video_id}}"]}
+          }
+        },
+        {
+          "name": "Delete Video",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": {"raw": "{{base_url}}/api/videos/{{video_id}}", "host": ["{{base_url}}"], "path": ["api", "videos", "{{video_id}}"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enrollments - Student",
+      "item": [
+        {
+          "name": "Enroll in Course (Post-Payment)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"courseId\": \"{{course_id}}\",\"razorpayPaymentId\": \"pay_JXVmm7HqrNZqhO\",\"razorpayOrderId\": \"order_JXVmm5V6zFCNX4\"}"},
+            "url": {"raw": "{{base_url}}/api/enrollments", "host": ["{{base_url}}"], "path": ["api", "enrollments"]}
+          }
+        },
+        {
+          "name": "Get My Enrollments",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": {"raw": "{{base_url}}/api/enrollments?page=1&limit=10&status=active", "host": ["{{base_url}}"], "path": ["api", "enrollments"], "query": [{"key": "page", "value": "1"}, {"key": "limit", "value": "10"}, {"key": "status", "value": "active"}]}
+          }
+        },
+        {
+          "name": "Get Enrollment Details",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": {"raw": "{{base_url}}/api/enrollments/{{enrollment_id}}", "host": ["{{base_url}}"], "path": ["api", "enrollments", "{{enrollment_id}}"]}
+          }
+        },
+        {
+          "name": "Check Course Access",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": {"raw": "{{base_url}}/api/enrollments/{{course_id}}/access", "host": ["{{base_url}}"], "path": ["api", "enrollments", "{{course_id}}", "access"]}
+          }
+        },
+        {
+          "name": "Update Enrollment Status (Pause/Resume)",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"status\": \"paused\"}"},
+            "url": {"raw": "{{base_url}}/api/enrollments/{{enrollment_id}}/status", "host": ["{{base_url}}"], "path": ["api", "enrollments", "{{enrollment_id}}", "status"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enrollments - Admin",
+      "item": [
+        {
+          "name": "Get Course Enrollments",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": {"raw": "{{base_url}}/api/enrollments/course/{{course_id}}/enrollments?page=1&limit=10", "host": ["{{base_url}}"], "path": ["api", "enrollments", "course", "{{course_id}}", "enrollments"], "query": [{"key": "page", "value": "1"}, {"key": "limit", "value": "10"}]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Progress - Student",
+      "item": [
+        {
+          "name": "Update Video Progress (Watch)",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"enrollmentId\": \"{{enrollment_id}}\",\"videoId\": \"{{video_id}}\",\"totalWatchTime\": 1200,\"watchPercentage\": 95.5,\"deviceInfo\": \"Chrome on Windows\",\"ipAddress\": \"203.0.113.42\"}"},
+            "url": {"raw": "{{base_url}}/api/progress", "host": ["{{base_url}}"], "path": ["api", "progress"]}
+          }
+        },
+        {
+          "name": "Get Enrollment Progress",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": {"raw": "{{base_url}}/api/progress/{{enrollment_id}}?page=1&limit=20", "host": ["{{base_url}}"], "path": ["api", "progress", "{{enrollment_id}}"], "query": [{"key": "page", "value": "1"}, {"key": "limit", "value": "20"}]}
+          }
+        },
+        {
+          "name": "Get Video Progress",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": {"raw": "{{base_url}}/api/progress/{{enrollment_id}}/{{video_id}}", "host": ["{{base_url}}"], "path": ["api", "progress", "{{enrollment_id}}", "{{video_id}}"]}
+          }
+        },
+        {
+          "name": "Check Video Access (Sequential)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": {"raw": "{{base_url}}/api/progress/{{enrollment_id}}/{{video_id}}/access", "host": ["{{base_url}}"], "path": ["api", "progress", "{{enrollment_id}}", "{{video_id}}", "access"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Progress - Admin",
+      "item": [
+        {
+          "name": "Get Course Progress Summary",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{access_token}}"}],
+            "url": {"raw": "{{base_url}}/api/progress/course/{{course_id}}/summary", "host": ["{{base_url}}"], "path": ["api", "progress", "course", "{{course_id}}", "summary"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health & Documentation",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"]}
+          }
+        },
+        {
+          "name": "API Documentation",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/docs", "host": ["{{base_url}}"], "path": ["api", "docs"]}
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {"key": "base_url", "value": "http://localhost:5000", "type": "string"},
+    {"key": "access_token", "value": "", "type": "string"},
+    {"key": "course_id", "value": "", "type": "string"},
+    {"key": "video_id", "value": "", "type": "string"},
+    {"key": "enrollment_id", "value": "", "type": "string"}
+  ]
+}

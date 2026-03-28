@@ -1,0 +1,56 @@
+{
+  "name": "training-platform-backend",
+  "version": "1.0.0",
+  "description": "Production-ready mobile training platform backend",
+  "main": "src/server.js",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "bootstrap:super-admin": "node src/modules/admin/superAdmin.bootstrap.js",
+    "cleanup:tmp-uploads": "node src/scripts/cleanupTempUploads.js",
+    "fix:video-indexes": "node src/scripts/fixVideoIndexes.js",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch"
+  },
+  "keywords": [
+    "training",
+    "platform",
+    "backend",
+    "nodejs",
+    "express"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.13.6",
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.1",
+    "express-rate-limit": "^7.5.1",
+    "handlebars": "^4.7.8",
+    "helmet": "^7.2.0",
+    "joi": "^17.11.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.22.1",
+    "multer": "^2.1.1",
+    "nodemailer": "^6.9.7",
+    "pdfkit": "^0.13.0",
+    "puppeteer": "^24.6.1",
+    "razorpay": "^2.9.2",
+    "redis": "^4.6.12",
+    "tus-js-client": "^4.3.1",
+    "uuid": "^9.0.1",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.11",
+    "supertest": "^6.3.3"
+  }
+}
